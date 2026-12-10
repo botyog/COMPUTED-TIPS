@@ -220,11 +220,13 @@ function tbl(){
   KS.forEach(k=>{ar.insertCell().textContent=av[k]==null?'\u2014':av[k].toFixed(DP(k))});
 }
 function fcFill(){const pr=$('pkr'),pk=lines(((data[RI]||{}).p)||'');pr.innerHTML='';pr.hidden=!pk.length;if(pk.length){const l=document.createElement('span');l.className='lbl';l.textContent='PICKS';pr.appendChild(l)}pk.forEach((s,k)=>{const q=s.match(/^(\S+)\s*(.*)$/)||[0,s,''],it=document.createElement('span'),b=document.createElement('b'),nm=document.createElement('i');b.textContent=q[1];if(k<4)b.className='pk'+(k+1);nm.textContent=q[2];it.append(b,nm);pr.appendChild(it)});const e=$('fcr'),d=data[RI]||{},f=lines(d.f||'');e.innerHTML='';e.hidden=!f.length;if(!f.length)return;[d.t==='FCB'?'FCB':'FC',...f].forEach(t=>{const s=document.createElement('span');s.textContent=t;e.appendChild(s)})}
-function showRace(i){
+const VP=document.querySelector('meta[name=viewport]'),DEVW=Math.min(screen.width||9999,window.innerWidth||9999),SMALL=Math.min(screen.width,screen.height)<700;
+function setVP(on){if(!VP||!SMALL)return;VP.setAttribute('content',on?'width=900, initial-scale='+(DEVW/900).toFixed(3)+', minimum-scale=0.1, maximum-scale=6, user-scalable=yes, viewport-fit=cover':'width=device-width, initial-scale=1, viewport-fit=cover');window.scrollTo(0,0)}
+function showRace(i){setVP(true);
   RI=i;SORT={k:'f',rev:false};$('rt').textContent='RACE '+(i+1);$('rp').hidden=false;document.querySelector('.app').style.display='none';tbl();fcFill();
   requestAnimationFrame(()=>{const c=$('c'),hc=$('hc');hc.width=835;hc.height=HEADH;hc.getContext('2d').drawImage(c,0,0,835,HEADH,0,0,835,HEADH)});
 }
-function route(){const m=/^#race-([0-9]+)$/.exec(location.hash),i=m?+m[1]-1:-1;if(i>=0&&i<Math.max(1,Math.min(15,+$('n').value||1)))showRace(i);else{$('rp').hidden=true;document.querySelector('.app').style.display=''}}
+function route(){const m=/^#race-([0-9]+)$/.exec(location.hash),i=m?+m[1]-1:-1;if(i>=0&&i<Math.max(1,Math.min(15,+$('n').value||1)))showRace(i);else{setVP(false);$('rp').hidden=true;document.querySelector('.app').style.display=''}}
 function hit(e){const c=$('c'),r=c.getBoundingClientRect(),k=c.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;return RB.findIndex(b=>b&&px>=b[0]&&px<=b[0]+b[2]&&py>=b[1]&&py<=b[1]+b[3])}
 function hitTg(e){const c=$('c'),r=c.getBoundingClientRect(),k=c.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;return !!TGR&&px>=TGR[0]&&px<=TGR[0]+TGR[2]&&py>=TGR[1]&&py<=TGR[1]+TGR[3]}
 $('c').addEventListener('click',e=>{if(hitTg(e)){LANG=LANG==='en'?'tl':'en';try{localStorage.setItem('karera-lang',LANG)}catch(err){}draw();return}const k=hit(e);if(k>=0){MODE='a';location.hash='race-'+(k+1)}});
